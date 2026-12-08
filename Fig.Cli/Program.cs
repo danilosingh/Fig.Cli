@@ -27,7 +27,7 @@ namespace Fig.Cli
                     typeof(CreateBugOptions), typeof(EditWorkItemOptions), typeof(ShowWorkItemOptions),
                     typeof(CommentWorkItemOptions), typeof(ListWorkItemOptions), typeof(CreateFeatureOptions),
                     typeof(CreateTaskOptions), typeof(CreatePullRequestOptions), typeof(JiraOptions),
-                    typeof(LinkWorkItemOptions)
+                    typeof(LinkWorkItemOptions), typeof(SpedyOsOptions)
                 };
 
                 CommandResult result = null;
@@ -94,6 +94,7 @@ namespace Fig.Cli
                 case CreatePullRequestOptions o: return CommandFactory.Execute<CreatePullRequestCommand>(o);
                 case JiraOptions o: return CommandFactory.Execute<JiraCommand>(o);
                 case LinkWorkItemOptions o: return CommandFactory.Execute<LinkWorkItemCommand>(o);
+                case SpedyOsOptions o: return CommandFactory.Execute<SpedyOsCommand>(o);
                 default: return new CommandResult(false);
             }
         }

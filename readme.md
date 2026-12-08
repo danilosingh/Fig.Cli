@@ -49,6 +49,8 @@ Principais chaves:
 | `JiraBaseUrl` | URL do Jira Cloud (ex: `https://spedy.atlassian.net`) |
 | `JiraEmail` | E-mail da conta Jira do dev |
 | `JiraToken` | API token do Jira (**segredo**) — gere em `id.atlassian.com` → Security → API tokens |
+| `SpedyOS` | Chave de API do Spedy OS (**segredo**) — gerada no próprio Spedy OS, com permissão de leitura e escrita de tarefas |
+| `SpedyOSBaseUrl` | Opcional; padrão `https://os.spedy.com.br` |
 
 ---
 
@@ -129,6 +131,21 @@ Ponte com o Jira Cloud pra trazer demanda de suporte (ex: `SUS-629`, `SUP-…`) 
 | `fig jira <KEY> --transition "<status>"` | Move o issue para um status pelo nome (ex: `"Em andamento"`) |
 
 Fluxo típico (suporte → dev): `fig jira SUS-629` (lê) → cria o Bug/PBI no ADO a partir do conteúdo → `fig start <id>` → `fig jira SUS-629 --comment "Tratado no ADO #<id>"` `--transition "Em andamento"`.
+
+### Spedy OS (Suporte / Sustentação)
+
+Mesma ponte do `fig jira`, para as tarefas do Spedy OS (ex: `SUS-1958`). Auth pela **chave de API** do próprio dev (`SpedyOS` no `.fig/.conf`); a chave age com as permissões do dev (comentário sai no nome dele) e **nunca** é impressa.
+
+| Comando | O que faz |
+| --- | --- |
+| `fig spedy-os <KEY>` | Lê a tarefa (título, descrição, status, responsável, relator, empresa com o `tenantid`) em texto |
+| `fig spedy-os <KEY> --comments` | Inclui os comentários (markdown), inclusive a análise automática |
+| `fig spedy-os <KEY> --json` | Igual, em JSON (pra consumo por script/agente) |
+| `fig spedy-os <KEY> --comment "<texto>"` | Adiciona um comentário (markdown) |
+| `fig spedy-os <KEY> --transition "<status>"` | Muda o status pelo nome (sem diferenciar maiúscula; lista os status do quadro se não achar) |
+| `fig spedy-os <KEY> --assign <email>` | Atribui a tarefa a um usuário |
+
+Fluxo típico (suporte → dev): `fig spedy-os SUS-1958 --comments` (lê) → cria o Bug/PBI no ADO → `fig start <id>` → `fig spedy-os SUS-1958 --comment "Tratado no ADO #<id>" --transition "Em andamento"`.
 
 ### Utilitários
 

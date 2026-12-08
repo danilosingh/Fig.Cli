@@ -23,6 +23,8 @@ namespace Fig.Cli.Options
         public string JiraBaseUrl { get; set; }
         public string JiraEmail { get; set; }
         public string JiraToken { get; set; }
+        public string SpedyOS { get; set; }
+        public string SpedyOSBaseUrl { get; set; }
         public List<FigOptionsScriptTemplate> Templates { get; set; }
 
         public FigOptions()
