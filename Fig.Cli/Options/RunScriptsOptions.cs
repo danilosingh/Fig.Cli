@@ -25,5 +25,7 @@ namespace Fig.Cli.Options
         public string Provider { get; set; }
         [Option("connstring", HelpText = "Connection String")]
         public string ConnectionString { get; set; }
+        [Option("singletransaction", HelpText = "Run all scripts in a single transaction (default: commit each script in its own transaction)")]
+        public bool SingleTransaction { get; set; }
     }
 }

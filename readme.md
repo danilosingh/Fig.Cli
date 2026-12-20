@@ -83,6 +83,8 @@ Principais chaves:
 | `fig migratedb` | Aplica as migrações pendentes no banco |
 | `fig runscripts` | Roda os scripts de uma pasta |
 
+Por padrão, `migratedb` e `runscripts` fazem commit de cada script na própria transação (no `migratedb`, junto com o registro na tabela de migrações): o lock de um `ALTER TABLE` é solto assim que o script termina, e um erro para a execução com os scripts anteriores já aplicados. Com `--singletransaction`, todos os scripts rodam numa transação só: se um falhar, nenhum fica aplicado, mas os locks ficam presos até o último script.
+
 ### Work Items (Azure DevOps)
 
 | Comando | O que faz |
