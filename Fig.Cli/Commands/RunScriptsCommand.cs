@@ -53,13 +53,46 @@ namespace Fig.Cli.Commands
         private void RunScripts(IList<string> scripts)
         {
             using var conn = CreateConnection();
+
+            if (!string.IsNullOrEmpty(Options.GreaterThan))
+                Console.WriteLine("Running greater than {0}", Options.GreaterThan);
+
+            if (Options.SingleTransaction)
+            {
+                RunScriptsInSingleTransaction(conn, scripts);
+                return;
+            }
+
+            RunScriptsInOwnTransactions(conn, scripts);
+        }
+
+        private void RunScriptsInOwnTransactions(IDbConnection conn, IList<string> scripts)
+        {
+            for (int i = 0; i < scripts.Count; i++)
+            {
+                var transaction = conn.BeginTransaction();
+
+                try
+                {
+                    ExecScript(scripts[i], transaction, scripts.Count, i + 1);
+                    transaction.Commit();
+                }
+                catch
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
+        }
+
+        private void RunScriptsInSingleTransaction(IDbConnection conn, IList<string> scripts)
+        {
+            Console.WriteLine("Running all scripts in a single transaction");
+
             var transaction = conn.BeginTransaction();
 
             try
             {
-                if (!string.IsNullOrEmpty(Options.GreaterThan))
-                    Console.WriteLine("Running greater than {0}", Options.GreaterThan);
-
                 for (int i = 0; i < scripts.Count; i++)
                 {
                     ExecScript(scripts[i], transaction, scripts.Count, i + 1);
